@@ -1,6 +1,5 @@
-
 # -*- coding: utf-8 -*-
-"""Settings, shared state (users/files/admins/lock), logging and keyboard layouts."""
+"""VOIDRYN Hosting Bot - Configuration and Shared State"""
 
 import telebot
 import subprocess
@@ -28,15 +27,15 @@ import hashlib
 # BOT CONFIGURATION
 # ==========================================
 
-TOKEN = os.getenv("BOT_TOKEN")
+TOKEN = os.getenv("9131777506:AAFE4phvctIK18z3cN3_kt0xTc-2F2codrc")
 
-OWNER_ID = int(os.getenv("OWNER_ID") or "0")
+OWNER_ID = 8254959923
 
-ADMIN_ID = int(os.getenv("ADMIN_ID") or str(OWNER_ID))
+ADMIN_ID = int(os.getenv("@ll_VOIDRYN_DFS_ll") or str(@ll_VOIDRYN_DFS_ll)
 
-YOUR_USERNAME = '@SUPRME_DEFAULTERS'
+YOUR_USERNAME = '@ll_VOIDRYN_DFS_ll'
 
-UPDATE_CHANNEL = '@geto_bot_hub'
+UPDATE_CHANNEL = '@voidryn_updates'
 
 
 # ==========================================
@@ -47,38 +46,22 @@ FORCE_SUB_ENABLED = True
 
 FORCE_SUB_CHANNELS = [
     {
-        "name": "💬 𝐂ʜᴀᴛᴛɪɴɢ 𝐆ʀᴏᴜᴘ 🫶",
-        "url": "https://t.me/+zak-98kuyx41ZGM1",
-        "id": -1004350454285
+        "name": "📢 VOIDRYN UPDATES",
+        "url": "https://t.me/voidryn_updates",
+        "id": "@voidryn_updates"
     },
     {
-        "name": "👑 𝐒ᴜᴅᴏ 𝐔ꜱᴇ ✨ +",
-        "url": "https://t.me/GETO_SUDO_USE",
-        "id": "@GETO_SUDO_USE"
+        "name": "🚀 VOIDRYN OPPORTUNITIES",
+        "url": "https://t.me/voidryn_opportunites",
+        "id": "@voidryn_opportunites"
     },
     {
-        "name": "⚡ 𝐒ᴜᴅᴏ 🌸",
-        "url": "https://t.me/ABOUT_GETO/50",
-        "id": "@ABOUT_GETO"
-    },
-    {
-        "name": "📢 𝐔ᴘᴅᴀᴛᴇ 𝐂ʜᴀɴɴᴇʟ 💌",
-        "url": "https://t.me/ABOUT_GETO",
-        "id": "@ABOUT_GETO"
-    },
-    {
-        "name": "🤖 𝐁ᴏᴛ 𝐇ᴜʙ 🧸",
-        "url": "https://t.me/geto_bot_hub",
-        "id": "@geto_bot_hub"
-    },
-    {
-        "name": "📦 𝐌ʏ 𝐁ᴏᴛꜱ 🎀",
-        "url": "https://t.me/geto_bot_hub/4",
-        "id": -1004350454285
-    },
+        "name": "💬 VOIDRYN SUPPORT",
+        "url": "https://t.me/voidryn_support",
+        "id": "@voidryn_support"
+    }
 ]
 
-# Users must join all configured channels
 ADMIN_APPROVAL_REQUIRED = True
 
 
@@ -138,7 +121,6 @@ user_files = {}
 active_users = set()
 
 
-# Only valid IDs are included
 admin_ids = {
     uid for uid in (ADMIN_ID, OWNER_ID)
     if uid > 0
