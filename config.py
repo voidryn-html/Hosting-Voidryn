@@ -1,9 +1,10 @@
+
 # -*- coding: utf-8 -*-
 """VOIDRYN Hosting Bot - Configuration and Shared State"""
 
+import os
 import telebot
 import subprocess
-import os
 import zipfile
 import tempfile
 import shutil
@@ -22,7 +23,6 @@ import atexit
 import requests
 import hashlib
 
-
 # ==========================================
 # BOT CONFIGURATION
 # ==========================================
@@ -30,13 +30,10 @@ import hashlib
 TOKEN = os.getenv("9131777506:AAFE4phvctIK18z3cN3_kt0xTc-2F2codrc")
 
 OWNER_ID = 8254959923
+ADMIN_ID = 8254959923
 
-ADMIN_ID = int(os.getenv("@ll_VOIDRYN_DFS_ll") or str(@ll_VOIDRYN_DFS_ll)
-
-YOUR_USERNAME = '@ll_VOIDRYN_DFS_ll'
-
-UPDATE_CHANNEL = '@voidryn_updates'
-
+YOUR_USERNAME = "@ll_VOIDRYN_DFS_ll"
+UPDATE_CHANNEL = "@voidryn_updates"
 
 # ==========================================
 # FORCE SUBSCRIBE SETTINGS
@@ -64,7 +61,6 @@ FORCE_SUB_CHANNELS = [
 
 ADMIN_APPROVAL_REQUIRED = True
 
-
 # ==========================================
 # VALIDATION
 # ==========================================
@@ -73,8 +69,7 @@ if not TOKEN:
     raise ValueError("BOT_TOKEN missing!")
 
 if not OWNER_ID:
-    raise ValueError("OWNER_ID missing or invalid!")
-
+    raise ValueError("OWNER_ID missing!")
 
 # ==========================================
 # DIRECTORIES
@@ -82,29 +77,21 @@ if not OWNER_ID:
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-UPLOAD_BOTS_DIR = os.path.join(BASE_DIR, 'upload_bots')
-
-IROTECH_DIR = os.path.join(BASE_DIR, 'inf')
-
-DATABASE_PATH = os.path.join(IROTECH_DIR, 'bot_data.db')
+UPLOAD_BOTS_DIR = os.path.join(BASE_DIR, "upload_bots")
+IROTECH_DIR = os.path.join(BASE_DIR, "inf")
+DATABASE_PATH = os.path.join(IROTECH_DIR, "bot_data.db")
 
 os.makedirs(UPLOAD_BOTS_DIR, exist_ok=True)
-
 os.makedirs(IROTECH_DIR, exist_ok=True)
-
 
 # ==========================================
 # USER LIMITS
 # ==========================================
 
 FREE_USER_LIMIT = 3
-
 SUBSCRIBED_USER_LIMIT = 15
-
 ADMIN_LIMIT = 999
-
-OWNER_LIMIT = float('inf')
-
+OWNER_LIMIT = float("inf")
 
 # ==========================================
 # BOT INITIALIZATION
@@ -113,23 +100,17 @@ OWNER_LIMIT = float('inf')
 bot = telebot.TeleBot(TOKEN)
 
 bot_scripts = {}
-
 user_subscriptions = {}
-
 user_files = {}
-
 active_users = set()
-
 
 admin_ids = {
     uid for uid in (ADMIN_ID, OWNER_ID)
     if uid > 0
 }
 
-lock_state = {'on': False}
-
+lock_state = {"on": False}
 pending_approvals = {}
-
 
 # ==========================================
 # LOGGING
@@ -137,11 +118,10 @@ pending_approvals = {}
 
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 
 logger = logging.getLogger(__name__)
-
 
 # ==========================================
 # USER KEYBOARD
@@ -153,7 +133,6 @@ COMMAND_BUTTONS_LAYOUT_USER_SPEC = [
     ["⚡ 𝐁ᴏᴛ 𝐒ᴩᴇᴇᴅ", "📊 𝐒ᴛᴀᴛɪꜱᴛɪᴄꜱ"],
     ["📞 𝐂ᴏɴᴛᴀᴄᴛ 𝐎ᴡɴᴇʀ"]
 ]
-
 
 # ==========================================
 # ADMIN KEYBOARD
